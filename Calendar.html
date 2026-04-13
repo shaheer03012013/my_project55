@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Calendar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .calendar {
+            margin: 0 auto;
+            width: 300px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .day {
+            padding: 10px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+
+        .day.empty {
+            background-color: transparent;
+            border: none;
+        }
+
+        .day.today {
+            background-color: #4CAF50;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Calendar</h1>
+    <div class="calendar">
+        <div class="header">
+            <button id="prev">&lt;</button>
+            <h2 id="monthYear"></h2>
+            <button id="next">&gt;</button>
+        </div>
+        <div class="days" id="days"></div>
+    </div>
+    <script>
+        const monthNames = ["January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"];
+        const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+        let currentDate = new Date();
+
+        function renderCalendar() {
+            const month = currentDate.getMonth();
+            const year = currentDate.getFullYear();
+            document.getElementById('monthYear').textContent = `${monthNames[month]} ${year}`;
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const lastDay = new Date(year, month + 1, 0).getDate();
+            const today = new Date();
+
+            let daysHtml = '';
+
+            dayNames.forEach(day => {
+                daysHtml += `<div class="day">${day}</div>`;
+            });
+
+            for (let i = 0; i < firstDay; i++) {
+                daysHtml += `<div class="day empty"></div>`;
+            }
+            
+            for (let day = 1; day <= lastDay; day++) {
+                const isToday = day === today.getDate() && month === today.getMonth() && year === today.getFullYear();
+                daysHtml += `<div class="day ${isToday ? 'today' : ''}">${day}</div>`;
+            }
+
+            document.getElementById('days').innerHTML = daysHtml;
+        }
+
+        document.getElementById('prev').addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        });
+
+        document.getElementById('next').addEventListener('click', () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        });
+
+        renderCalendar();
+    </script>
+</body>
+
+</html>
